@@ -14,18 +14,25 @@ export function PokemonCard({ pokemon, preload = false }: PokemonCardProps) {
     pokemon.sprites.front_default;
 
   const formattedNumber = `#${String(pokemon.id).padStart(4, "0")}`;
+  const primaryType = getTypeMeta(pokemon.types[0]?.type.name ?? "normal");
 
   return (
     <Link
       href={`/pokemon/${pokemon.id}`}
       className="group block rounded-2xl focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:outline-none"
     >
-      <article className="flex h-full flex-col items-center rounded-2xl border border-zinc-200 bg-white p-5 shadow-xs transition group-hover:-translate-y-0.5 group-hover:border-zinc-300 group-hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 dark:group-hover:border-zinc-700">
+      <article
+        className={`flex h-full flex-col items-center rounded-2xl border border-zinc-200 bg-white p-5 shadow-xs transition group-hover:-translate-y-0.5 group-hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 ${primaryType.hoverBorderClass}`}
+      >
         <span className="self-end font-mono text-xs font-medium text-zinc-500 dark:text-zinc-400">
           {formattedNumber}
         </span>
 
-        <div className="my-2 flex h-36 w-36 items-center justify-center">
+        <div className="relative my-2 flex h-36 w-36 items-center justify-center">
+          <div
+            aria-hidden="true"
+            className={`absolute inset-2 rounded-full blur-2xl transition-opacity duration-200 group-hover:opacity-100 opacity-80 ${primaryType.glowClass}`}
+          />
           {imageUrl ? (
             <Image
               src={imageUrl}
@@ -33,10 +40,10 @@ export function PokemonCard({ pokemon, preload = false }: PokemonCardProps) {
               width={144}
               height={144}
               preload={preload}
-              className="h-36 w-36 object-contain transition-transform duration-200 group-hover:scale-105"
+              className="relative h-36 w-36 object-contain transition-transform duration-200 group-hover:scale-105"
             />
           ) : (
-            <span className="text-xs text-zinc-400">Sem imagem</span>
+            <span className="relative text-xs text-zinc-400">Sem imagem</span>
           )}
         </div>
 
@@ -44,7 +51,10 @@ export function PokemonCard({ pokemon, preload = false }: PokemonCardProps) {
           {pokemon.name}
         </h2>
 
-        <ul className="mt-3 flex flex-wrap justify-center gap-1.5" aria-label="Tipos">
+        <ul
+          className="mt-3 flex flex-wrap justify-center gap-1.5"
+          aria-label="Tipos"
+        >
           {pokemon.types.map(({ type }) => {
             const meta = getTypeMeta(type.name);
             return (

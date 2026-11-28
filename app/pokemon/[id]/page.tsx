@@ -81,6 +81,7 @@ async function PokemonDetailsContent({
   const formattedNumber = `#${String(pokemon.id).padStart(4, "0")}`;
   const description = extractFlavorText(species);
   const genus = extractGenus(species);
+  const primaryType = getTypeMeta(pokemon.types[0]?.type.name ?? "normal");
 
   const prevId = pokemonId > 1 ? pokemonId - 1 : null;
   const nextId = pokemonId < allSpecies.length ? pokemonId + 1 : null;
@@ -119,7 +120,11 @@ async function PokemonDetailsContent({
       </nav>
 
       <section className="grid grid-cols-1 gap-6 rounded-2xl border border-zinc-200 bg-white p-6 md:grid-cols-2 dark:border-zinc-800 dark:bg-zinc-900">
-        <div className="flex items-center justify-center rounded-2xl bg-zinc-100/80 p-6 dark:bg-zinc-800/40">
+        <div className="relative flex items-center justify-center overflow-hidden rounded-2xl bg-zinc-100/80 p-6 dark:bg-zinc-800/40">
+          <div
+            aria-hidden="true"
+            className={`absolute h-56 w-56 rounded-full blur-3xl ${primaryType.glowClass}`}
+          />
           {imageUrl ? (
             <Image
               src={imageUrl}
@@ -127,10 +132,12 @@ async function PokemonDetailsContent({
               width={260}
               height={260}
               preload
-              className="h-60 w-60 object-contain"
+              className="relative h-60 w-60 object-contain"
             />
           ) : (
-            <span className="text-sm text-zinc-400">Sem imagem disponível</span>
+            <span className="relative text-sm text-zinc-400">
+              Sem imagem disponível
+            </span>
           )}
         </div>
 
@@ -170,7 +177,9 @@ async function PokemonDetailsContent({
 
           <dl className="mt-6 grid grid-cols-2 gap-3 rounded-xl border border-zinc-200/80 bg-zinc-50/70 p-4 text-sm dark:border-zinc-800 dark:bg-zinc-800/30">
             <div>
-              <dt className="text-xs text-zinc-500 dark:text-zinc-400">Altura</dt>
+              <dt className="text-xs text-zinc-500 dark:text-zinc-400">
+                Altura
+              </dt>
               <dd className="mt-0.5 font-semibold text-zinc-900 dark:text-zinc-100">
                 {formatHeightMeters(pokemon.height)}
               </dd>
@@ -230,7 +239,7 @@ async function PokemonDetailsContent({
                   className="h-2 overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800"
                 >
                   <div
-                    className="h-full rounded-full bg-blue-500 dark:bg-blue-400"
+                    className={`h-full rounded-full ${primaryType.barClass}`}
                     style={{ width: `${widthPercent}%` }}
                   />
                 </div>
