@@ -94,31 +94,20 @@ export default function Home({ searchParams }: PageProps<"/">) {
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
       <header className="mb-6">
-        <div className="flex items-center gap-3.5">
-          <span
-            aria-hidden="true"
-            className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-zinc-300 bg-gradient-to-br from-sky-300 via-blue-500 to-blue-700 shadow-sm dark:border-zinc-700"
-          >
-            <span className="absolute top-1.5 left-2 h-2.5 w-2.5 rounded-full bg-white/75" />
+        <div className="flex items-center gap-3">
+          <h1 className="font-display text-4xl font-bold tracking-wide">
+            Pokédex
+          </h1>
+          <span aria-hidden="true" className="flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-full bg-red-500" />
+            <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
+            <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
           </span>
-
-          <div>
-            <div className="flex items-center gap-3">
-              <h1 className="font-display text-4xl font-bold tracking-wide">
-                Pokédex
-              </h1>
-              <span aria-hidden="true" className="flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-red-500" />
-                <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
-              </span>
-            </div>
-
-            <p className="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">
-              Explore os Pokémon da Pokédex Nacional.
-            </p>
-          </div>
         </div>
+
+        <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+          Explore os Pokémon da Pokédex Nacional.
+        </p>
       </header>
 
       <div className="mb-6 flex flex-col gap-3 sm:flex-row">
