@@ -1,9 +1,11 @@
 import { Suspense } from "react";
+import { EmptyState } from "@/components/empty-state";
 import { Pagination } from "@/components/pagination";
 import { PokemonCard } from "@/components/pokemon-card";
 import { PokemonGridSkeleton } from "@/components/pokemon-grid-skeleton";
+import { SearchInput, SearchInputSkeleton } from "@/components/search-input";
 import { getPokemon, getPokemonIndex } from "@/lib/pokeapi";
-import { EmptyState } from "@/components/empty-state";
+import { filterPokemonIndex } from "@/lib/pokemon-filter";
 
 const PAGE_SIZE = 12;
 
@@ -13,28 +15,37 @@ function parsePageParam(raw: string | string[] | undefined): number {
   return Number.isInteger(parsed) && parsed >= 1 ? parsed : 1;
 }
 
+function parseStringParam(raw: string | string[] | undefined): string {
+  const value = Array.isArray(raw) ? raw[0] : raw;
+  return value?.trim() ?? "";
+}
+
 async function PokemonCatalog({
   searchParams,
 }: {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const params = await searchParams;
-  const allSpecies = await getPokemonIndex();
+  const query = parseStringParam(params.q);
 
-  const totalItems = allSpecies.length;
+  const allSpecies = await getPokemonIndex();
+  const filteredSpecies = filterPokemonIndex(allSpecies, query);
+
+  const totalItems = filteredSpecies.length;
   const totalPages = Math.max(1, Math.ceil(totalItems / PAGE_SIZE));
   const currentPage = Math.min(parsePageParam(params.page), totalPages);
 
   const startIndex = (currentPage - 1) * PAGE_SIZE;
-  const pageItems = allSpecies.slice(startIndex, startIndex + PAGE_SIZE);
+  const pageItems = filteredSpecies.slice(startIndex, startIndex + PAGE_SIZE);
   const pokemonList = await Promise.all(
     pageItems.map((item) => getPokemon(item.id)),
   );
 
   if (pokemonList.length === 0) {
-    return <EmptyState />;
+    return <EmptyState hasFilters={Boolean(query)} />;
   }
-  const rangeStart = totalItems === 0 ? 0 : startIndex + 1;
+
+  const rangeStart = startIndex + 1;
   const rangeEnd = startIndex + pokemonList.length;
 
   return (
@@ -52,7 +63,11 @@ async function PokemonCatalog({
         ))}
       </section>
 
-      <Pagination currentPage={currentPage} totalPages={totalPages} />
+      <Pagination
+        currentPage={currentPage}
+        totalPages={totalPages}
+        preservedParams={{ q: query || undefined }}
+      />
     </>
   );
 }
@@ -60,12 +75,18 @@ async function PokemonCatalog({
 export default function Home({ searchParams }: PageProps<"/">) {
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
-      <header className="mb-8">
+      <header className="mb-6">
         <h1 className="text-3xl font-bold tracking-tight">Pokédex</h1>
         <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
           Explore os Pokémon da Pokédex Nacional.
         </p>
       </header>
+
+      <div className="mb-6 flex flex-col gap-3 sm:flex-row">
+        <Suspense fallback={<SearchInputSkeleton />}>
+          <SearchInput />
+        </Suspense>
+      </div>
 
       <Suspense fallback={<PokemonGridSkeleton count={PAGE_SIZE} />}>
         <PokemonCatalog searchParams={searchParams} />
