@@ -1,0 +1,57 @@
+import Image from "next/image";
+import { getTypeMeta } from "@/lib/pokemon-types";
+import type { Pokemon } from "@/types/pokeapi";
+
+interface PokemonCardProps {
+  pokemon: Pokemon;
+  preload?: boolean;
+}
+
+export function PokemonCard({ pokemon, preload = false }: PokemonCardProps) {
+  const imageUrl =
+    pokemon.sprites.other["official-artwork"].front_default ??
+    pokemon.sprites.front_default;
+
+  const formattedNumber = `#${String(pokemon.id).padStart(4, "0")}`;
+
+  return (
+    <article className="group flex flex-col items-center rounded-2xl border border-zinc-200 bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900">
+      <span className="self-end font-mono text-xs font-medium text-zinc-500 dark:text-zinc-400">
+        {formattedNumber}
+      </span>
+
+      <div className="my-2 flex h-36 w-36 items-center justify-center">
+        {imageUrl ? (
+          <Image
+            src={imageUrl}
+            alt={pokemon.name}
+            width={144}
+            height={144}
+            preload={preload}
+            className="h-36 w-36 object-contain transition-transform duration-200 group-hover:scale-105"
+          />
+        ) : (
+          <span className="text-xs text-zinc-400">Sem imagem</span>
+        )}
+      </div>
+
+      <h2 className="mt-1 text-lg font-semibold capitalize text-zinc-900 dark:text-zinc-100">
+        {pokemon.name}
+      </h2>
+
+      <ul className="mt-3 flex flex-wrap justify-center gap-1.5" aria-label="Tipos">
+        {pokemon.types.map(({ type }) => {
+          const meta = getTypeMeta(type.name);
+          return (
+            <li
+              key={type.name}
+              className={`rounded-full px-3 py-0.5 text-xs font-medium ${meta.className}`}
+            >
+              {meta.label}
+            </li>
+          );
+        })}
+      </ul>
+    </article>
+  );
+}
