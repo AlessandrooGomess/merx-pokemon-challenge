@@ -3,6 +3,7 @@ import { Pagination } from "@/components/pagination";
 import { PokemonCard } from "@/components/pokemon-card";
 import { PokemonGridSkeleton } from "@/components/pokemon-grid-skeleton";
 import { getPokemon, getPokemonIndex } from "@/lib/pokeapi";
+import { EmptyState } from "@/components/empty-state";
 
 const PAGE_SIZE = 12;
 
@@ -30,6 +31,9 @@ async function PokemonCatalog({
     pageItems.map((item) => getPokemon(item.id)),
   );
 
+  if (pokemonList.length === 0) {
+    return <EmptyState />;
+  }
   const rangeStart = totalItems === 0 ? 0 : startIndex + 1;
   const rangeEnd = startIndex + pokemonList.length;
 
@@ -44,11 +48,7 @@ async function PokemonCatalog({
         className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
       >
         {pokemonList.map((pokemon, index) => (
-          <PokemonCard
-            key={pokemon.id}
-            pokemon={pokemon}
-            preload={index < 4}
-          />
+          <PokemonCard key={pokemon.id} pokemon={pokemon} preload={index < 4} />
         ))}
       </section>
 
