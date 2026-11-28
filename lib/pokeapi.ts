@@ -4,6 +4,7 @@ import type {
   Pokemon,
   PokemonListResponse,
   PokemonSpecies,
+  TypeResponse,
 } from "@/types/pokeapi";
 
 const API_BASE_URL = "https://pokeapi.co/api/v2";
@@ -71,4 +72,12 @@ export async function getEvolutionChain(id: number): Promise<EvolutionChain> {
   cacheLife("days");
 
   return fetchFromApi<EvolutionChain>(`/evolution-chain/${id}`);
+}
+
+export async function getPokemonIdsByType(typeName: string): Promise<number[]> {
+  "use cache";
+  cacheLife("days");
+
+  const data = await fetchFromApi<TypeResponse>(`/type/${typeName}`);
+  return data.pokemon.map((entry) => getIdFromUrl(entry.pokemon.url));
 }

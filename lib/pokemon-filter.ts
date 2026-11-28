@@ -22,13 +22,20 @@ export function matchesSearchQuery(
   return false;
 }
 
+export interface PokemonFilterOptions {
+  query?: string;
+  allowedIds?: Set<number>;
+}
+
 export function filterPokemonIndex(
   items: PokemonIndexEntry[],
-  query: string,
+  { query = "", allowedIds }: PokemonFilterOptions,
 ): PokemonIndexEntry[] {
-  if (!query.trim()) {
-    return items;
-  }
+  return items.filter((pokemon) => {
+    if (allowedIds && !allowedIds.has(pokemon.id)) {
+      return false;
+    }
 
-  return items.filter((pokemon) => matchesSearchQuery(pokemon, query));
+    return matchesSearchQuery(pokemon, query);
+  });
 }
