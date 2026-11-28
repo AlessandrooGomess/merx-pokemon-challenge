@@ -19,7 +19,7 @@ export function PokemonCard({ pokemon, preload = false }: PokemonCardProps) {
 
   return (
     <article
-      className={`group relative flex h-full flex-col items-center rounded-2xl border border-zinc-200 bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:shadow-md has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-blue-400 dark:border-zinc-800 dark:bg-zinc-900 ${primaryType.hoverBorderClass}`}
+      className={`group relative flex h-full flex-col items-center rounded-2xl border border-zinc-200 bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:shadow-md motion-reduce:hover:translate-y-0 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-blue-400 dark:border-zinc-800 dark:bg-zinc-900 ${primaryType.hoverBorderClass}`}
     >
       <div className="flex w-full items-center justify-between">
         <FavoriteButton pokemon={pokemon} className="relative z-10" />
@@ -40,7 +40,7 @@ export function PokemonCard({ pokemon, preload = false }: PokemonCardProps) {
             width={144}
             height={144}
             preload={preload}
-            className="relative h-36 w-36 object-contain transition-transform duration-200 group-hover:scale-105"
+            className="relative h-36 w-36 object-contain transition-transform duration-200 group-hover:scale-105 motion-reduce:group-hover:scale-100"
           />
         ) : (
           <span className="relative text-xs text-zinc-400">Sem imagem</span>
