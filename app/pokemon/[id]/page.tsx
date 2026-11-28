@@ -24,6 +24,7 @@ import {
 import { getTypeMeta } from "@/lib/pokemon-types";
 import { PokemonCryButton } from "@/components/pokemon-cry-button";
 import { PokemonArtworkViewer } from "@/components/pokemon-artwork-viewer";
+import { BackToCatalogLink } from "@/components/back-to-catalog-link";
 
 const MAX_BASE_STAT = 255;
 
@@ -96,13 +97,7 @@ async function PokemonDetailsContent({
         aria-label="Navegação de detalhes"
         className="mb-6 flex flex-wrap items-center justify-between gap-3"
       >
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 px-3.5 py-2 text-sm font-medium text-zinc-700 transition hover:bg-zinc-100 dark:border-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-900"
-        >
-          <span aria-hidden="true">←</span> Voltar ao catálogo
-        </Link>
-
+        <BackToCatalogLink />
         <div className="flex items-center gap-2">
           {prevId && (
             <Link

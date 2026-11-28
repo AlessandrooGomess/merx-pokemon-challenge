@@ -1,8 +1,9 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, useEffect } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { RETURN_HREF_KEY } from "@/components/back-to-catalog-link";
 import { useFavorites } from "@/lib/favorites";
 import { parseGenerationParam } from "@/lib/pokemon-filter";
 import { REGION_THEMES, type RegionTheme } from "@/lib/pokemon-regions";
@@ -14,12 +15,23 @@ interface PokedexHeaderProps {
 function PokedexHeaderShell({
   activeTab,
   regionTheme,
+  returnHref,
 }: {
   activeTab: "catalog" | "favorites";
   regionTheme: RegionTheme | null;
+  returnHref?: string;
 }) {
   const favorites = useFavorites();
   const count = favorites.length;
+
+  useEffect(() => {
+    if (!returnHref) return;
+    try {
+      window.sessionStorage.setItem(RETURN_HREF_KEY, returnHref);
+    } catch {
+      // Ignore storage errors
+    }
+  }, [returnHref]);
 
   const barGradient = regionTheme
     ? regionTheme.gradientBarClass
@@ -110,13 +122,27 @@ function CatalogThemedHeader() {
   const searchParams = useSearchParams();
   const genId = parseGenerationParam(searchParams.get("gen"));
   const regionTheme = genId ? (REGION_THEMES[genId] ?? null) : null;
+  const query = searchParams.toString();
+  const returnHref = query ? `/?${query}` : "/";
 
-  return <PokedexHeaderShell activeTab="catalog" regionTheme={regionTheme} />;
+  return (
+    <PokedexHeaderShell
+      activeTab="catalog"
+      regionTheme={regionTheme}
+      returnHref={returnHref}
+    />
+  );
 }
 
 export function PokedexHeader({ activeTab }: PokedexHeaderProps) {
   if (activeTab === "favorites") {
-    return <PokedexHeaderShell activeTab="favorites" regionTheme={null} />;
+    return (
+      <PokedexHeaderShell
+        activeTab="favorites"
+        regionTheme={null}
+        returnHref="/favorites"
+      />
+    );
   }
 
   return (
