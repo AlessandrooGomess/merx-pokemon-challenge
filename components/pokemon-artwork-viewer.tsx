@@ -22,13 +22,13 @@ export function PokemonArtworkViewer({
   const activeUrl = showAnimated ? animatedUrl : artworkUrl;
 
   return (
-    <div className="relative flex min-h-72 flex-col items-center justify-center overflow-hidden rounded-2xl bg-zinc-800/40 p-6">
+    <div className="relative flex min-h-64 w-full flex-col items-center justify-center overflow-hidden rounded-2xl bg-zinc-800/40 p-4 sm:min-h-72 sm:p-6">
       <div
         aria-hidden="true"
         className={`absolute h-56 w-56 rounded-full blur-3xl ${glowClass}`}
       />
 
-      <div className="relative flex h-60 w-60 items-center justify-center">
+      <div className="relative flex h-48 w-48 sm:h-60 sm:w-60 items-center justify-center">
         {activeUrl ? (
           showAnimated ? (
             <Image
@@ -47,7 +47,7 @@ export function PokemonArtworkViewer({
               width={260}
               height={260}
               preload
-              className="h-60 w-60 object-contain"
+              className="h-48 w-48 object-contain sm:h-60 sm:w-60"
             />
           )
         ) : (

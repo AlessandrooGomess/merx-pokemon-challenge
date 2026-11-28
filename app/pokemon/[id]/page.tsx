@@ -123,7 +123,7 @@ async function PokemonDetailsContent({
         </div>
       </nav>
 
-      <section className="grid grid-cols-1 gap-6 rounded-2xl border border-zinc-200 bg-white p-6 md:grid-cols-2 dark:border-zinc-800 dark:bg-zinc-900">
+      <section className="grid grid-cols-1 gap-6 rounded-2xl border border-zinc-200 bg-white p-4 sm:p-6 md:grid-cols-2 dark:border-zinc-800 dark:bg-zinc-900">
         <PokemonArtworkViewer
           name={pokemon.name}
           artworkUrl={imageUrl}
@@ -131,8 +131,8 @@ async function PokemonDetailsContent({
           glowClass={primaryType.glowClass}
         />
 
-        <div className="flex flex-col justify-center">
-          <div className="flex items-start justify-between gap-3">
+        <div className="flex min-w-0 flex-col justify-center">
+          <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <div className="flex items-center gap-2.5">
                 <span className="font-mono text-sm font-medium text-zinc-500 dark:text-zinc-400">
@@ -157,7 +157,6 @@ async function PokemonDetailsContent({
               <FavoriteButton pokemon={pokemon} showLabel />
             </div>
           </div>
-
           <ul className="mt-3 flex flex-wrap gap-2" aria-label="Tipos">
             {pokemon.types.map(({ type }) => {
               const meta = getTypeMeta(type.name);
@@ -171,11 +170,9 @@ async function PokemonDetailsContent({
               );
             })}
           </ul>
-
           <p className="mt-5 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
             {description}
           </p>
-
           <dl className="mt-6 grid grid-cols-2 gap-3 rounded-xl border border-zinc-200/80 bg-zinc-50/70 p-4 text-sm dark:border-zinc-800 dark:bg-zinc-800/30">
             <div>
               <dt className="text-xs text-zinc-500 dark:text-zinc-400">
