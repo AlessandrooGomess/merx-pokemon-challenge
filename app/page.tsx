@@ -4,8 +4,14 @@ import { Pagination } from "@/components/pagination";
 import { PokemonCard } from "@/components/pokemon-card";
 import { PokemonGridSkeleton } from "@/components/pokemon-grid-skeleton";
 import { SearchInput, SearchInputSkeleton } from "@/components/search-input";
-import { getPokemon, getPokemonIndex } from "@/lib/pokeapi";
+import { TypeFilter, TypeFilterSkeleton } from "@/components/type-filter";
+import {
+  getPokemon,
+  getPokemonIdsByType,
+  getPokemonIndex,
+} from "@/lib/pokeapi";
 import { filterPokemonIndex } from "@/lib/pokemon-filter";
+import { POKEMON_TYPES } from "@/lib/pokemon-types";
 
 const PAGE_SIZE = 12;
 
@@ -27,9 +33,18 @@ async function PokemonCatalog({
 }) {
   const params = await searchParams;
   const query = parseStringParam(params.q);
+  const rawType = parseStringParam(params.type).toLowerCase();
+  const selectedType = rawType in POKEMON_TYPES ? rawType : "";
 
-  const allSpecies = await getPokemonIndex();
-  const filteredSpecies = filterPokemonIndex(allSpecies, query);
+  const [allSpecies, typeIds] = await Promise.all([
+    getPokemonIndex(),
+    selectedType ? getPokemonIdsByType(selectedType) : Promise.resolve(null),
+  ]);
+
+  const filteredSpecies = filterPokemonIndex(allSpecies, {
+    query,
+    allowedIds: typeIds ? new Set(typeIds) : undefined,
+  });
 
   const totalItems = filteredSpecies.length;
   const totalPages = Math.max(1, Math.ceil(totalItems / PAGE_SIZE));
@@ -42,7 +57,7 @@ async function PokemonCatalog({
   );
 
   if (pokemonList.length === 0) {
-    return <EmptyState hasFilters={Boolean(query)} />;
+    return <EmptyState hasFilters={Boolean(query || selectedType)} />;
   }
 
   const rangeStart = startIndex + 1;
@@ -66,7 +81,10 @@ async function PokemonCatalog({
       <Pagination
         currentPage={currentPage}
         totalPages={totalPages}
-        preservedParams={{ q: query || undefined }}
+        preservedParams={{
+          q: query || undefined,
+          type: selectedType || undefined,
+        }}
       />
     </>
   );
@@ -85,6 +103,9 @@ export default function Home({ searchParams }: PageProps<"/">) {
       <div className="mb-6 flex flex-col gap-3 sm:flex-row">
         <Suspense fallback={<SearchInputSkeleton />}>
           <SearchInput />
+        </Suspense>
+        <Suspense fallback={<TypeFilterSkeleton />}>
+          <TypeFilter />
         </Suspense>
       </div>
 
