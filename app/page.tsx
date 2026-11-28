@@ -94,7 +94,9 @@ export default function Home({ searchParams }: PageProps<"/">) {
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
       <header className="mb-6">
-        <h1 className="text-3xl font-bold tracking-tight">Pokédex</h1>
+        <h1 className="font-display text-4xl font-bold tracking-wide">
+          Pokédex
+        </h1>
         <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
           Explore os Pokémon da Pokédex Nacional.
         </p>
