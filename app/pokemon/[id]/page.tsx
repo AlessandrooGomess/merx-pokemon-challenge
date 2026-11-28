@@ -1,3 +1,4 @@
+import { FavoriteButton } from "@/components/favorite-button";
 import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -162,9 +163,12 @@ async function PokemonDetailsContent({
               </h1>
             </div>
 
-            {cryUrl && (
-              <PokemonCryButton cryUrl={cryUrl} pokemonName={pokemon.name} />
-            )}
+            <div className="flex items-center gap-2">
+              {cryUrl && (
+                <PokemonCryButton cryUrl={cryUrl} pokemonName={pokemon.name} />
+              )}
+              <FavoriteButton pokemon={pokemon} showLabel />
+            </div>
           </div>
 
           <ul className="mt-3 flex flex-wrap gap-2" aria-label="Tipos">
