@@ -1,5 +1,9 @@
 import { Suspense } from "react";
 import { EmptyState } from "@/components/empty-state";
+import {
+  GenerationFilter,
+  GenerationFilterSkeleton,
+} from "@/components/generation-filter";
 import { Pagination } from "@/components/pagination";
 import { PokemonCard } from "@/components/pokemon-card";
 import { PokemonGridSkeleton } from "@/components/pokemon-grid-skeleton";
@@ -7,10 +11,15 @@ import { SearchInput, SearchInputSkeleton } from "@/components/search-input";
 import { TypeFilter, TypeFilterSkeleton } from "@/components/type-filter";
 import {
   getPokemon,
+  getPokemonIdsByGeneration,
   getPokemonIdsByType,
   getPokemonIndex,
 } from "@/lib/pokeapi";
-import { filterPokemonIndex } from "@/lib/pokemon-filter";
+import {
+  filterPokemonIndex,
+  intersectIdLists,
+  parseGenerationParam,
+} from "@/lib/pokemon-filter";
 import { POKEMON_TYPES } from "@/lib/pokemon-types";
 
 const PAGE_SIZE = 12;
@@ -35,15 +44,19 @@ async function PokemonCatalog({
   const query = parseStringParam(params.q);
   const rawType = parseStringParam(params.type).toLowerCase();
   const selectedType = rawType in POKEMON_TYPES ? rawType : "";
+  const selectedGen = parseGenerationParam(parseStringParam(params.gen));
 
-  const [allSpecies, typeIds] = await Promise.all([
+  const [allSpecies, typeIds, genIds] = await Promise.all([
     getPokemonIndex(),
     selectedType ? getPokemonIdsByType(selectedType) : Promise.resolve(null),
+    selectedGen
+      ? getPokemonIdsByGeneration(selectedGen)
+      : Promise.resolve(null),
   ]);
 
   const filteredSpecies = filterPokemonIndex(allSpecies, {
     query,
-    allowedIds: typeIds ? new Set(typeIds) : undefined,
+    allowedIds: intersectIdLists([typeIds, genIds]),
   });
 
   const totalItems = filteredSpecies.length;
@@ -57,7 +70,9 @@ async function PokemonCatalog({
   );
 
   if (pokemonList.length === 0) {
-    return <EmptyState hasFilters={Boolean(query || selectedType)} />;
+    return (
+      <EmptyState hasFilters={Boolean(query || selectedType || selectedGen)} />
+    );
   }
 
   const rangeStart = startIndex + 1;
@@ -84,6 +99,7 @@ async function PokemonCatalog({
         preservedParams={{
           q: query || undefined,
           type: selectedType || undefined,
+          gen: selectedGen ? String(selectedGen) : undefined,
         }}
       />
     </>
@@ -116,6 +132,9 @@ export default function Home({ searchParams }: PageProps<"/">) {
         </Suspense>
         <Suspense fallback={<TypeFilterSkeleton />}>
           <TypeFilter />
+        </Suspense>
+        <Suspense fallback={<GenerationFilterSkeleton />}>
+          <GenerationFilter />
         </Suspense>
       </div>
 
