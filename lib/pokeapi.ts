@@ -1,6 +1,7 @@
 import { cacheLife } from "next/cache";
 import type {
   EvolutionChain,
+  GenerationResponse,
   Pokemon,
   PokemonListResponse,
   PokemonSpecies,
@@ -80,4 +81,16 @@ export async function getPokemonIdsByType(typeName: string): Promise<number[]> {
 
   const data = await fetchFromApi<TypeResponse>(`/type/${typeName}`);
   return data.pokemon.map((entry) => getIdFromUrl(entry.pokemon.url));
+}
+
+export async function getPokemonIdsByGeneration(
+  generationId: number,
+): Promise<number[]> {
+  "use cache";
+  cacheLife("days");
+
+  const data = await fetchFromApi<GenerationResponse>(
+    `/generation/${generationId}`,
+  );
+  return data.pokemon_species.map((species) => getIdFromUrl(species.url));
 }
