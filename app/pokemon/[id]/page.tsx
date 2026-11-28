@@ -1,6 +1,5 @@
 import { FavoriteButton } from "@/components/favorite-button";
 import { Suspense } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -24,6 +23,7 @@ import {
 } from "@/lib/pokemon-details";
 import { getTypeMeta } from "@/lib/pokemon-types";
 import { PokemonCryButton } from "@/components/pokemon-cry-button";
+import { PokemonArtworkViewer } from "@/components/pokemon-artwork-viewer";
 
 const MAX_BASE_STAT = 255;
 
@@ -88,6 +88,7 @@ async function PokemonDetailsContent({
 
   const prevId = pokemonId > 1 ? pokemonId - 1 : null;
   const nextId = pokemonId < allSpecies.length ? pokemonId + 1 : null;
+  const animatedUrl = pokemon.sprites.other.showdown?.front_default ?? null;
 
   return (
     <>
@@ -123,26 +124,12 @@ async function PokemonDetailsContent({
       </nav>
 
       <section className="grid grid-cols-1 gap-6 rounded-2xl border border-zinc-200 bg-white p-6 md:grid-cols-2 dark:border-zinc-800 dark:bg-zinc-900">
-        <div className="relative flex items-center justify-center overflow-hidden rounded-2xl bg-zinc-100/80 p-6 dark:bg-zinc-800/40">
-          <div
-            aria-hidden="true"
-            className={`absolute h-56 w-56 rounded-full blur-3xl ${primaryType.glowClass}`}
-          />
-          {imageUrl ? (
-            <Image
-              src={imageUrl}
-              alt={pokemon.name}
-              width={260}
-              height={260}
-              preload
-              className="relative h-60 w-60 object-contain"
-            />
-          ) : (
-            <span className="relative text-sm text-zinc-400">
-              Sem imagem disponível
-            </span>
-          )}
-        </div>
+        <PokemonArtworkViewer
+          name={pokemon.name}
+          artworkUrl={imageUrl}
+          animatedUrl={animatedUrl}
+          glowClass={primaryType.glowClass}
+        />
 
         <div className="flex flex-col justify-center">
           <div className="flex items-start justify-between gap-3">

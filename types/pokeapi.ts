@@ -44,6 +44,9 @@ export interface Pokemon {
       "official-artwork": {
         front_default: string | null;
       };
+      showdown?: {
+        front_default: string | null;
+      };
     };
   };
 }
