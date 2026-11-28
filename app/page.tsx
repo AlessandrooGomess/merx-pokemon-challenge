@@ -4,6 +4,7 @@ import {
   GenerationFilter,
   GenerationFilterSkeleton,
 } from "@/components/generation-filter";
+import { PokedexHeader } from "@/components/pokedex-header";
 import { Pagination } from "@/components/pagination";
 import { PokemonCard } from "@/components/pokemon-card";
 import { PokemonGridSkeleton } from "@/components/pokemon-grid-skeleton";
@@ -109,22 +110,7 @@ async function PokemonCatalog({
 export default function Home({ searchParams }: PageProps<"/">) {
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
-      <header className="mb-6">
-        <div className="flex items-center gap-3">
-          <h1 className="font-display text-4xl font-bold tracking-wide">
-            Pokédex
-          </h1>
-          <span aria-hidden="true" className="flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-red-500" />
-            <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
-            <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
-          </span>
-        </div>
-
-        <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-          Explore os Pokémon da Pokédex Nacional.
-        </p>
-      </header>
+      <PokedexHeader activeTab="catalog" />
 
       <div className="mb-6 flex flex-col gap-3 sm:flex-row">
         <Suspense fallback={<SearchInputSkeleton />}>
