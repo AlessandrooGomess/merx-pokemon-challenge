@@ -34,6 +34,10 @@ export interface Pokemon {
   stats: PokemonStat[];
   abilities: PokemonAbility[];
   species: NamedAPIResource;
+  cries?: {
+    latest: string | null;
+    legacy: string | null;
+  };
   sprites: {
     front_default: string | null;
     other: {

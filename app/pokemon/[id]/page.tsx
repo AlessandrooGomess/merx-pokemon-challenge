@@ -22,6 +22,7 @@ import {
   STAT_LABELS,
 } from "@/lib/pokemon-details";
 import { getTypeMeta } from "@/lib/pokemon-types";
+import { PokemonCryButton } from "@/components/pokemon-cry-button";
 
 const MAX_BASE_STAT = 255;
 
@@ -82,6 +83,7 @@ async function PokemonDetailsContent({
   const description = extractFlavorText(species);
   const genus = extractGenus(species);
   const primaryType = getTypeMeta(pokemon.types[0]?.type.name ?? "normal");
+  const cryUrl = pokemon.cries?.latest ?? pokemon.cries?.legacy ?? null;
 
   const prevId = pokemonId > 1 ? pokemonId - 1 : null;
   const nextId = pokemonId < allSpecies.length ? pokemonId + 1 : null;
@@ -142,20 +144,28 @@ async function PokemonDetailsContent({
         </div>
 
         <div className="flex flex-col justify-center">
-          <div className="flex items-center gap-2.5">
-            <span className="font-mono text-sm font-medium text-zinc-500 dark:text-zinc-400">
-              {formattedNumber}
-            </span>
-            {genus && (
-              <span className="text-xs text-zinc-500 dark:text-zinc-400">
-                • {genus}
-              </span>
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <div className="flex items-center gap-2.5">
+                <span className="font-mono text-sm font-medium text-zinc-500 dark:text-zinc-400">
+                  {formattedNumber}
+                </span>
+                {genus && (
+                  <span className="text-xs text-zinc-500 dark:text-zinc-400">
+                    • {genus}
+                  </span>
+                )}
+              </div>
+
+              <h1 className="mt-1 text-3xl font-bold capitalize text-zinc-900 dark:text-zinc-100">
+                {pokemon.name}
+              </h1>
+            </div>
+
+            {cryUrl && (
+              <PokemonCryButton cryUrl={cryUrl} pokemonName={pokemon.name} />
             )}
           </div>
-
-          <h1 className="mt-1 text-3xl font-bold capitalize text-zinc-900 dark:text-zinc-100">
-            {pokemon.name}
-          </h1>
 
           <ul className="mt-3 flex flex-wrap gap-2" aria-label="Tipos">
             {pokemon.types.map(({ type }) => {
